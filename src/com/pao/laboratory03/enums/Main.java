@@ -49,8 +49,40 @@ package com.pao.laboratory03.enums;
  */
 public class Main {
     public static void main(String[] args) {
-        // TODO: implementează pașii de mai sus
-        // Hint: creează mai întâi fișierul Priority.java în acest pachet
+        for(Priority pr : Priority.values()) {
+            System.out.println(pr.name() + " de level " + pr.getLevel() + " si color " + pr.getColor());
+        }
+
+        for(Priority pr : Priority.values()) {
+            System.out.println("=== Switch pe prioritate ===");
+            switch (pr){
+                case LOW:
+                    System.out.println("Prioritate mica rau..");
+                    break;
+                case MEDIUM:
+                    System.out.println("Prioritate de aia mai ok.");
+                    break;
+                case HIGH:
+                    System.out.println("Asta e mai imp oleaca.");
+                    break;
+                case CRITICAL:
+                    System.out.println("E jale.");
+                    break;
+            }
+        }
+
+        Priority conv = Priority.valueOf("HIGH");
+        System.out.println(conv);
+
+
+        System.out.println("HIGH == HIGH? " + (Priority.HIGH == Priority.HIGH));
+        System.out.println("HIGH == LOW? " + (Priority.HIGH == Priority.LOW));
+
+        System.out.println("\n=== name() și ordinal() ===");
+        for (Priority pr : Priority.values()) {
+            System.out.println(pr.name() + ": name=" + pr.name() + ", ordinal=" + pr.ordinal());
+        }
+
     }
 }
 

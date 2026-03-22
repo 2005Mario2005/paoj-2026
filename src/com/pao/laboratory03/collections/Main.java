@@ -48,9 +48,52 @@ package com.pao.laboratory03.collections;
  * Studenți la PAOJ: [Ana, Mihai, Ion]
  * Studenți la BD (actualizat): [Ana, Elena, George]
  */
+
+
+import java.util.*;
+
+
 public class Main {
     public static void main(String[] args) {
-        // TODO: implementează cele 3 părți de mai sus
+        // PARTEA A
+        System.out.println("=== PARTEA A: HashMap — frecvența cuvintelor ===");
+        String[] words = {"java", "python", "java", "c++", "python", "java", "rust", "c++", "go"};
+        HashMap<String, Integer> cnt = new HashMap<>();
+        for (String word : words) {
+            cnt.put(word, cnt.getOrDefault(word, 0) + 1);
+        }
+        System.out.println("Word counts: " + cnt);
+        System.out.println("Verificare prezenta 'rust': " + cnt.containsKey("rust"));
+        System.out.println("Cheile: " + cnt.keySet());
+        System.out.println("Valorile: " + cnt.values());
+        System.out.println("Acum cheie -> valoare: ");
+        for (Map.Entry<String, Integer> ent : cnt.entrySet()){
+            System.out.println(ent.getKey() + " -> " + ent.getValue());
+        }
+
+        // PARTEA B
+        System.out.println("=== PARTEA B: TreeMap — sortare automată ===");
+        TreeMap<String, Integer> tMap = new TreeMap<>(cnt);
+        System.out.println("TreeMap: " + tMap);
+        System.out.println("First key: " + tMap.firstKey() + " si Last key:  " + tMap.lastKey());
+
+        // PARTEA C
+        System.out.println("=== PARTEA C: Map cu obiecte ===");
+         /* PARTEA C — Map cu obiecte
+                * 10. Creează un HashMap<String, List<String>> care asociază materii cu liste de studenți.
+                *     Exemplu: "PAOJ" -> ["Ana", "Mihai", "Ion"], "BD" -> ["Ana", "Elena"]
+                * 11. Afișează toți studenții de la materia "PAOJ".
+                * 12. Adaugă un student nou la "BD" și afișează lista actualizată. */
+        HashMap<String, List<String>> map = new HashMap<>();
+        // "PAOJ" -> ["Ana", "Mihai", "Ion"], "BD" -> ["Ana", "Elena"]
+        map.put("PAOJ", new ArrayList<>(Arrays.asList("Ana", "Mihai", "Ion")));
+        map.put("BD", new ArrayList<>(Arrays.asList("Ana", "Elena")));
+        map.put("SD", Arrays.asList());
+        System.out.println("PAOJ: " + map.get("PAOJ"));
+        System.out.println("BD: " + map.get("BD"));
+        map.get("BD").add("Cristi");
+        System.out.println("BD actualizat: " + map.get("BD"));
+
     }
 }
 
